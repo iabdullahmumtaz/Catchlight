@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# live form submissions (keep data/leads.example.json)
+/data/leads.json
