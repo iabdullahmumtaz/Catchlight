@@ -25,8 +25,8 @@ export default async function ThankYouPage({
         </h1>
         <p className="mt-5 leading-8 text-slate">
           {proposal
-            ? "A strategist will reply within one business day with a package recommendation or a few clarifying questions."
-            : "We read every note. If it is urgent, email hello@catchlight.studio with the same thread."}
+            ? "A strategist will reply within one business day with a scope or a few clarifying questions."
+            : "We read every note. If it is urgent, email hello@vireo.digital with the same thread."}
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className="btn-flash inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold">

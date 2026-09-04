@@ -1,8 +1,8 @@
 export const team = [
   {
-    name: "Mara Ellison",
+    name: "Ayesha Malik",
     role: "Founder & strategy",
-    bio: "Former brand producer who got tired of campaigns that looked expensive and measured nothing. Mara still writes the first headline on every Spotlight account.",
+    bio: "Former brand producer who got tired of campaigns that looked expensive and measured nothing. Ayesha still writes the first headline on every account.",
   },
   {
     name: "Dev Patel",
@@ -15,15 +15,15 @@ export const team = [
     bio: "Turns technical audits into pages people finish. Sofia’s rule: no cluster without a commercial page at the center.",
   },
   {
-    name: "Theo Park",
+    name: "Hassan Tariq",
     role: "Creative & CRO",
-    bio: "Hooks, landing pages, and the awkward questions that raise conversion. Theo treats every form field as a cost.",
+    bio: "Hooks, landing pages, and the awkward questions that raise conversion. Hassan treats every form field as a cost.",
   },
 ];
 
 export const values = [
   {
-    title: "Light the set first",
+    title: "Measure first",
     body: "Tracking, message match, and a real offer before we scale spend or publish a library of posts.",
   },
   {
@@ -32,7 +32,7 @@ export const values = [
   },
   {
     title: "Proof over theater",
-    body: "Meetings, revenue, and retained customers. Vanity dashboards do not survive a Catchlight review.",
+    body: "Meetings, revenue, and retained customers. Vanity dashboards do not survive a Vireo review.",
   },
   {
     title: "Studio, not factory",

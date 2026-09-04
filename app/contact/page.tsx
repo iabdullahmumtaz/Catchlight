@@ -6,7 +6,7 @@ import { site } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to Catchlight about SEO, ads, and lead generation. Worldwide studio — WhatsApp, email, or a 2-minute proposal.",
+    "Talk to Vireo about SEO, ads, social, and lead generation. WhatsApp, email, or a 2-minute proposal.",
 };
 
 export default function ContactPage() {
@@ -15,17 +15,15 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Write the studio."
-        copy="New work, existing accounts, press. Name, email, and a message — we reply within a day."
+        copy="New work, existing accounts, press. Name, email, and a message. We reply within a day."
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:px-8">
         <div>
-          <h2 className="font-display text-2xl text-cream">Wherever you are</h2>
+          <h2 className="font-display text-2xl text-cream">Reach the studio</h2>
           <p className="mt-4 leading-7 text-slate">
             {site.address.line1}
             <br />
-            {site.address.city}
-            <br />
-            Serving {site.serving}.
+            We work with {site.serving}.
           </p>
           <p className="mt-4 text-slate">{site.hours}</p>
           <p className="mt-6 space-y-2 text-cream">

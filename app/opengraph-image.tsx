@@ -13,9 +13,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F5F7FC",
+          background: "#F7F4EE",
           padding: 72,
-          color: "#101218",
+          color: "#1C1917",
         }}
       >
         <div
@@ -26,18 +26,18 @@ export default function OpenGraphImage() {
             width: 320,
             height: 320,
             borderRadius: 999,
-            background: "rgba(47,91,255,0.28)",
+            background: "rgba(43,125,233,0.22)",
           }}
         />
-        <div style={{ fontSize: 22, letterSpacing: 6, color: "#2F5BFF" }}>
-          CATCHLIGHT STUDIO
+        <div style={{ fontSize: 22, letterSpacing: 6, color: "#2B7DE9" }}>
+          VIREO DIGITAL
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ fontSize: 68, lineHeight: 1.05, maxWidth: 920 }}>
             Get found. Get leads. Get booked.
           </div>
-          <div style={{ fontSize: 26, color: "#5C6578" }}>
-            SEO · Ads · Lead generation · Priced in your currency
+          <div style={{ fontSize: 26, color: "#57534E" }}>
+            SEO · Ads · Social · Lead generation
           </div>
         </div>
       </div>

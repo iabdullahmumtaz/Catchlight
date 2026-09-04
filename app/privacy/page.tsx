@@ -4,7 +4,7 @@ import { site } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How Catchlight collects and uses information from this website.",
+  description: "How Vireo collects and uses information from this website.",
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       />
       <article className="mx-auto max-w-3xl space-y-6 px-5 py-16 text-slate md:px-8">
         <p>
-          {site.legalName} (“Catchlight”) operates {site.url}. When you submit a
+          {site.legalName} (“Vireo”) operates {site.url}. When you submit a
           proposal, contact, or newsletter form, we store the details you provide so
           we can reply and, if you ask, start an engagement.
         </p>
@@ -30,9 +30,8 @@ export default function PrivacyPage() {
         <h2 className="font-display text-2xl text-cream">How we use it</h2>
         <p>
           To respond to you, scope work, send field notes if you subscribed, and
-          improve the site. We do not sell personal information. Submissions on this
-          demo are saved on the server in a local file — replace that store before
-          production if you need a database or email delivery.
+          improve the site. We do not sell personal information. Form submissions
+          are emailed to the studio so we can reply.
         </p>
         <h2 className="font-display text-2xl text-cream">Contact</h2>
         <p>

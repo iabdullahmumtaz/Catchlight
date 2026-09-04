@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Form, Input } from "antd";
+import { submitSiteForm } from "@/lib/submit-form";
 
 const { TextArea } = Input;
 
@@ -22,18 +23,24 @@ export function ContactForm() {
   async function onFinish(values: ContactValues) {
     setSubmitting(true);
     setError("");
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...values, kind: "contact", topic: "new", website: values.website ?? "" }),
-    });
-    setSubmitting(false);
-    if (!response.ok) {
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
-      setError(data?.error ?? "Could not send. Try emailing us instead.");
-      return;
+    try {
+      await submitSiteForm({
+        subject: "Vireo: new contact message",
+        name: values.name,
+        email: values.email,
+        message: values.message,
+        extra: {
+          phone: values.phone,
+          form: "contact",
+        },
+        honeypot: values.website,
+      });
+      router.push("/thank-you?from=contact");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not send. Try emailing us instead.");
+    } finally {
+      setSubmitting(false);
     }
-    router.push("/thank-you?from=contact");
   }
 
   return (

@@ -6,7 +6,7 @@ import { team, values } from "@/lib/content/team";
 export const metadata: Metadata = {
   title: "About the studio",
   description:
-    "Catchlight is a worldwide digital marketing studio. We light SEO, ads, and lead generation as one system.",
+    "Vireo Digital is a marketing studio. We run SEO, ads, social, and lead generation as one system.",
 };
 
 export default function AboutPage() {
@@ -15,22 +15,22 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A studio, not a slide factory."
-        copy="Catchlight started because too many retainers looked expensive and measured nothing. We still treat campaigns like a set: light, blocking, then action."
+        copy="Vireo started because too many retainers looked expensive and measured nothing. We still treat campaigns like a product: offer, tracking, then action."
       />
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-3xl text-cream">Why Catchlight</h2>
+            <h2 className="font-display text-3xl text-cream">Why Vireo</h2>
             <p className="mt-4 leading-8 text-slate">
-              In photography, the catchlight is the spark in the eye that makes a
-              portrait feel alive. Brands need the same thing in the feed, the SERP,
-              and the inbox. We named the studio after that spark — and we refuse to
-              ship work that does not produce it.
+              A vireo is a small bird with a voice that carries. Brands need the
+              same thing in search, the feed, and the inbox: a clear signal
+              buyers can actually hear. We named the studio after that, and we
+              refuse to ship work that does not produce it.
             </p>
             <p className="mt-4 leading-8 text-slate">
-              The team is remote-first across Lahore and San Francisco, and we work
-              with operators worldwide who want search, media, and sales conversations
-              to share one story. You will not get a junior shuffle after the pitch.
+              The team is remote-first. We work with operators who want search,
+              media, and sales conversations to share one story. You will not get
+              a junior shuffle after the pitch.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -52,7 +52,7 @@ export default function AboutPage() {
               key={person.name}
               className="glass-card p-5"
             >
-              <div className="mb-4 h-16 w-16 rounded-full bg-gradient-to-br from-gold to-navy" />
+              <div className="mb-4 h-16 w-16 rounded-full bg-gradient-to-br from-gold to-gel" />
               <h3 className="font-display text-xl text-cream">{person.name}</h3>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
                 {person.role}

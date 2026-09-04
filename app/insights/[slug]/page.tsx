@@ -34,7 +34,7 @@ export default async function InsightPage({ params }: Props) {
           {post.title}
         </h1>
         <p className="mt-5 text-lg leading-8 text-slate">{post.excerpt}</p>
-        <div className="mt-10 space-y-6 text-base leading-8 text-mist">
+        <div className="mt-10 space-y-6 text-base leading-8 text-slate">
           {post.body.map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { saveLead, type LeadKind } from "@/lib/leads";
+import { deliverLead, type LeadKind } from "@/lib/leads";
 import { isEmail, isHoneypot, isNonEmpty } from "@/lib/validators";
 
 export async function POST(request: Request) {
@@ -28,13 +28,17 @@ export async function POST(request: Request) {
     }
   }
 
-  const lead = await saveLead(kind, {
-    name: typeof body.name === "string" ? body.name.trim() : "",
-    email: email.trim(),
-    phone: typeof body.phone === "string" ? body.phone.trim() : "",
-    topic: typeof body.topic === "string" ? body.topic : "",
-    message: typeof body.message === "string" ? body.message.trim() : "",
-  });
+  try {
+    const lead = await deliverLead(kind, {
+      name: typeof body.name === "string" ? body.name.trim() : "",
+      email: email.trim(),
+      phone: typeof body.phone === "string" ? body.phone.trim() : "",
+      topic: typeof body.topic === "string" ? body.topic : "",
+      message: typeof body.message === "string" ? body.message.trim() : "",
+    });
 
-  return NextResponse.json({ ok: true, id: lead.id });
+    return NextResponse.json({ ok: true, id: lead.id });
+  } catch {
+    return NextResponse.json({ error: "Could not send. Try again." }, { status: 502 });
+  }
 }

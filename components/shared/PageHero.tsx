@@ -8,17 +8,13 @@ export function PageHero({
   copy: string;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-white/50">
-      <div className="catchlight-grid pointer-events-none absolute inset-0 opacity-40" />
-      <div
-        className="pointer-events-none absolute -right-10 top-0 h-40 w-40 rounded-full bg-gold/18 blur-2xl"
-        aria-hidden
-      />
+    <header className="relative overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+        <p className="inline-flex items-center gap-2 rounded-full border border-gold/15 bg-white/80 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-gold shadow-[0_1px_4px_rgb(15_23_42_/_0.03)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-gold pulse-dot" />
           {eyebrow}
         </p>
-        <h1 className="mt-4 max-w-3xl font-display font-semibold text-cream">
+        <h1 className="mt-5 max-w-3xl font-display font-semibold text-cream">
           {title}
         </h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-slate md:text-lg md:leading-8">{copy}</p>

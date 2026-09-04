@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActionIcon } from "rizzui/action-icon";
 import { Drawer } from "rizzui/drawer";
 import { Logo } from "@/components/shared/Logo";
 import { navLinks, site } from "@/lib/content/site";
-import { services } from "@/lib/content/services";
+import { featuredServices, services } from "@/lib/content/services";
 
 function MenuIcon() {
   return (
@@ -23,43 +23,67 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function openServicesMenu() {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setServicesOpen(true);
+  }
+
+  function closeServicesMenu() {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => setServicesOpen(false), 140);
+  }
 
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
   return (
-    <header className="glass-nav sticky top-0 z-50">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5 md:px-8">
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="nav-glass mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5">
         <Logo />
-        <nav className="hidden items-center gap-5 xl:gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex xl:gap-2" aria-label="Primary">
           <div
             className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+            onMouseEnter={openServicesMenu}
+            onMouseLeave={closeServicesMenu}
           >
             <Link
               href="/services"
-              className={`text-sm font-medium ${pathname.startsWith("/services") ? "text-gold" : "text-cream/80 hover:text-gold"}`}
+              className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                pathname.startsWith("/services")
+                  ? "bg-primary-lighter text-gold-deep"
+                  : "text-cream/80 hover:bg-primary-lighter hover:text-gold"
+              }`}
             >
               Services
             </Link>
             {servicesOpen ? (
-              <div className="absolute left-1/2 top-full z-50 w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 pt-4">
-                <div className="glass-card grid grid-cols-1 gap-1 p-3 sm:grid-cols-2">
-                  {services.map((service) => (
+              <div className="absolute left-0 top-full z-50 w-64 pt-2">
+                <div className="nav-dropdown py-1.5">
+                  {featuredServices().map((service) => (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}
-                      className="rounded-xl px-3 py-2.5 hover:bg-white/60"
+                      className="nav-dropdown-item"
                     >
-                      <p className="text-sm font-medium text-cream">{service.name}</p>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-slate">
-                        {service.short}
-                      </p>
+                      {service.name}
                     </Link>
                   ))}
+                  <Link href="/services" className="nav-dropdown-all">
+                    All services →
+                  </Link>
                 </div>
               </div>
             ) : null}
@@ -68,7 +92,11 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium ${pathname === link.href ? "text-gold" : "text-cream/80 hover:text-gold"}`}
+              className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                pathname === link.href
+                  ? "bg-primary-lighter text-gold-deep"
+                  : "text-cream/80 hover:bg-primary-lighter hover:text-gold"
+              }`}
             >
               {link.label}
             </Link>
@@ -85,24 +113,26 @@ export function Header() {
             Get a proposal
           </Link>
         </div>
-        <ActionIcon
-          variant="outline"
-          className="border-cream/10 text-cream lg:hidden"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-        >
-          <MenuIcon />
-        </ActionIcon>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ActionIcon
+            variant="outline"
+            className="border-cream/10 text-cream"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+          >
+            <MenuIcon />
+          </ActionIcon>
+        </div>
       </div>
       <Drawer
         isOpen={open}
         onClose={() => setOpen(false)}
         placement="right"
-        customSize={300}
+        customSize={320}
         overlayClassName="bg-cream/40"
         containerClassName="bg-ink"
       >
-        <div className="flex h-full flex-col gap-6 p-6">
+        <div className="flex h-full flex-col gap-6 overflow-y-auto p-6">
           <div className="flex items-center justify-between">
             <Logo compact />
             <button type="button" className="text-sm text-slate" onClick={() => setOpen(false)}>
@@ -111,16 +141,22 @@ export function Header() {
           </div>
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             <Link href="/services" className="rounded-lg py-2 text-lg font-medium text-cream">
-              Services
+              All services
             </Link>
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="rounded-lg py-1.5 pl-3 text-sm text-slate hover:text-gold"
+              >
+                {service.name}
+              </Link>
+            ))}
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="rounded-lg py-2 text-lg font-medium text-cream">
                 {link.label}
               </Link>
             ))}
-            <Link href="/faq" className="rounded-lg py-2 text-lg font-medium text-cream">
-              FAQ
-            </Link>
           </nav>
           <Link href="/proposal" className="btn-flash mt-auto inline-flex h-11 items-center justify-center rounded-full text-sm font-semibold">
             Get a proposal

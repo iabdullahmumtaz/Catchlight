@@ -9,11 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/services",
-    "/packages",
     "/insights",
     "/proposal",
     "/contact",
-    "/faq",
     "/privacy",
     "/terms",
   ].map((path) => ({

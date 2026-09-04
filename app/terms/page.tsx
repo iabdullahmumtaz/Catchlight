@@ -4,7 +4,7 @@ import { site } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Terms of use for the Catchlight website and proposal process.",
+  description: "Terms of use for the Vireo website and proposal process.",
 };
 
 export default function TermsPage() {
@@ -29,7 +29,7 @@ export default function TermsPage() {
         </p>
         <h2 className="font-display text-2xl text-cream">Intellectual property</h2>
         <p>
-          Catchlight name, catchlight mark, and site design are ours. Do not copy
+          Vireo name, Vireo mark, and site design are ours. Do not copy
           the studio identity. Client work remains the client’s per contract.
         </p>
         <p>

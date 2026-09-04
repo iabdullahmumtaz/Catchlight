@@ -7,15 +7,14 @@ export function CtaBand() {
         <div className="cta-band-glow" aria-hidden />
         <div className="relative grid items-center gap-8 md:grid-cols-[1.2fr_auto]">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/75">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
               Next · 2 minutes
             </p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl text-white md:text-5xl">
+            <h2 className="mt-3 max-w-xl font-display text-3xl text-cream md:text-5xl">
               Tell us the goal. We’ll send a scope.
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-white/90">
-              Choose a package or a custom mix. We reply within one business day —
-              wherever you are.
+            <p className="mt-4 max-w-lg text-base leading-7 text-slate md:text-lg">
+              Pick a service or send a brief. We reply within one business day, wherever you are.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">

@@ -14,12 +14,8 @@ export function JsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.line1,
-      addressLocality: site.address.city,
-      addressRegion: site.address.region,
-      postalCode: site.address.postal,
-      addressCountry: site.address.country,
     },
-    areaServed: ["US", "GB", "EU", "PK", "IN", "AE", "CA", "AU"],
+    areaServed: "Worldwide",
     sameAs: [site.social.linkedin, site.social.instagram, site.social.x],
   };
 

@@ -7,9 +7,9 @@ export default function NotFound() {
       <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
         404
       </p>
-      <h1 className="mt-4 font-display text-4xl text-cream">This frame is empty.</h1>
+      <h1 className="mt-4 font-display text-4xl text-cream">This page is empty.</h1>
       <p className="mt-4 text-slate">
-        The page is not on the site. Try services, packages, or the studio home.
+        The page is not on the site. Try services or the studio home.
       </p>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <Button as={Link} href="/" className="btn-flash rounded-full">

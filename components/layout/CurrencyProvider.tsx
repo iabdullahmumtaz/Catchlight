@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import {
+  CURRENCY_STORAGE_KEY,
+  DEFAULT_CURRENCY,
   currencies,
   detectCurrency,
   type CurrencyCode,
@@ -16,7 +18,7 @@ type CurrencyContextValue = {
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
-  const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
+  const [currency, setCurrencyState] = useState<CurrencyCode>(DEFAULT_CURRENCY);
 
   useEffect(() => {
     setCurrencyState(detectCurrency());
@@ -24,7 +26,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
 
   function setCurrency(code: CurrencyCode) {
     setCurrencyState(code);
-    window.localStorage.setItem("catchlight-currency", code);
+    window.localStorage.setItem(CURRENCY_STORAGE_KEY, code);
   }
 
   const value = useMemo(

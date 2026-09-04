@@ -6,7 +6,7 @@ import { posts } from "@/lib/content/posts";
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Catchlight field notes on SEO, ads, lead generation, CRO, and how to brief a marketing studio.",
+    "Vireo field notes on SEO, ads, lead generation, CRO, and how to brief a marketing studio.",
 };
 
 export default function InsightsPage() {
